@@ -1,6 +1,5 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { useRecoilValue } from "recoil";
-import { projectsAtom } from "../store";
+import { useNavigate, useParams } from "react-router";
+import { projects } from "../store";
 import ImageGallery from "react-image-gallery";
 import Tags from "../components/Tags";
 import { IoChevronBackOutline as BackButton } from "react-icons/io5";
@@ -9,7 +8,7 @@ import RightNav from "../components/RightNav";
 
 function ExperianceDetail() {
   const { id } = useParams();
-  const experianceList = useRecoilValue(projectsAtom);
+  const experianceList = projects;
   const navigate = useNavigate();
 
   //shorter variant of Find function with IF-sats

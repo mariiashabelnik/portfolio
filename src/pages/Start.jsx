@@ -2,9 +2,9 @@ import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
 
 function Start() {
-  const greeting = "Hello, my name is Maria.";
+  const greeting = "Hi, I'm Maria.";
   const greetingArray = greeting.split("");
-  const role = "I'm a Frontend Engineer.";
+  const role = "CTO at Fleetly.";
   const roleArray = role.split("");
 
   const controls = useAnimation();
@@ -78,16 +78,19 @@ function Start() {
             }}
           >
             <p className="text-base md:w-1/2 w-full text-left my-4 font-body">
-              I'm a Stockholm-based web developer with startup experience,
-              building things with JavaScript, React, and Node.js. I'm also into
-              3D design and art, and my mini poodle,{" "}
+              I'm a Stockholm-based engineer. I lead the technology at{" "}
+              <a href="https://www.befleetly.com" target="_blank" rel="noopener noreferrer" className="font-black hover:text-highlight transition-colors duration-300">Fleetly</a>
+              , where boat owners book service from vetted yards, and I make{" "}
+              <a href="https://apps.apple.com/app/id6823224627" target="_blank" rel="noopener noreferrer" className="font-black hover:text-highlight transition-colors duration-300">Flight Games</a>
+              , board games that phones play together over Bluetooth. Away from
+              the keyboard it's 3D design, art and my mini poodle,{" "}
               <span className="font-black">Oreo</span>{" "}
               <img
                 src="/img/oreo-logo.png"
-                alt="oreo_logo"
-                className="inline h-"
-              />{" "}
-              , is always in my creative space. Let's chat!
+                alt=""
+                className="inline h-6"
+              />
+              .
             </p>
             <div>
               <a

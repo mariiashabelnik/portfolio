@@ -1,12 +1,11 @@
-import { Link } from "react-router-dom";
-import { useRecoilValue } from "recoil";
-import { projectsAtom } from "../store";
+import { Link } from "react-router";
+import { projects } from "../store";
 import Tags from "../components/Tags";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
 function Experiance() {
-  const experianceList = useRecoilValue(projectsAtom);
+  const experianceList = projects;
 
   const [ref, inView] = useInView({
     triggerOnce: true,
@@ -42,7 +41,7 @@ function Experiance() {
       <motion.article
         ref={ref}
         variants={itemVariants}
-        className={`flex-1 gap-4 mb-12 bg-[#f0f0f3] border shadow-box rounded-3xl`}
+        className={`flex-1 gap-4 mb-12 bg-bgColor border shadow-box rounded-3xl`}
         key={item.id}
       >
         <div className={`flex pt-4 md:pt-14 flex-col `}>

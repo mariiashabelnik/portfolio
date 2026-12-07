@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { useState, useEffect } from "react";
 import { Divide as Hamburger } from "hamburger-react";
 
@@ -47,11 +47,11 @@ function Header() {
     "sticky",
     "top-0",
     "z-40",
-    "backdrop-blur-sm",
+    "backdrop-blur-xs",
     "h-16",
-    "border-b-[1px]",
+    "border-b",
     "border-white",
-    "rounded-b-[1rem]",
+    "rounded-b-2xl",
   ];
   const logoClasses = ["hover:drop-shadow-light"];
   const overlayMenu = [
@@ -62,7 +62,7 @@ function Header() {
     "right-0",
     "top-16",
     "h-screen",
-    "backdrop-blur-sm",
+    "backdrop-blur-xs",
     "p-2",
   ];
   if (isOpen) {

@@ -1,15 +1,13 @@
 //import "./App.css";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route } from "react-router";
 import Header from "./components/Header";
 import ExperianceDetail from "./pages/ExperienceDetail";
 import FullPage from "./pages/FullPage";
-import { RecoilRoot } from "recoil";
 import ScrollToAnchor from "./components/ScrollToAnchor";
 
 function App() {
   return (
     <div className="text-gray-600">
-      <RecoilRoot>
         <main className="min-h-screen">
           <Header />
           <ScrollToAnchor />
@@ -20,7 +18,6 @@ function App() {
             <Route path="/experience/:id" element={<ExperianceDetail />} />
           </Routes>
         </main>
-      </RecoilRoot>
     </div>
   );
 }
