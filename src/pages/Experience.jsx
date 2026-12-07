@@ -47,7 +47,18 @@ function Experiance() {
         <div className={`flex pt-4 md:pt-14 flex-col `}>
           <div className="px-4 mb-4">
             <h3 className="text-subTMiniPhone md:text-subTMini font-ht">
-              {item.title}
+              {item.link ? (
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gray-400 transition-colors duration-300"
+                >
+                  {item.title}
+                </a>
+              ) : (
+                item.title
+              )}
             </h3>
           </div>
           <figure className="basis-5/12">
@@ -66,6 +77,16 @@ function Experiance() {
             <div className="text-base mb-6">
               <p className="font-body">{item.info}</p>
             </div>
+            {item.link && (
+              <a
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start font-tags font-bold hover:text-gray-400 transition-colors duration-300"
+              >
+                {new URL(item.link).hostname.replace(/^www\./, "")} →
+              </a>
+            )}
           </div>
         </div>
       </motion.article>

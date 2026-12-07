@@ -81,7 +81,7 @@ function Start() {
               I'm a Stockholm-based engineer. I lead the technology at{" "}
               <a href="https://www.befleetly.com" target="_blank" rel="noopener noreferrer" className="font-black hover:text-highlight transition-colors duration-300">Fleetly</a>
               , where boat owners book service from vetted yards, and I make{" "}
-              <a href="https://apps.apple.com/app/id6823224627" target="_blank" rel="noopener noreferrer" className="font-black hover:text-highlight transition-colors duration-300">Flight Games</a>
+              <a href="https://flightgames.msweb.io" target="_blank" rel="noopener noreferrer" className="font-black hover:text-highlight transition-colors duration-300">Flight Games</a>
               , board games that phones play together over Bluetooth. Away from
               the keyboard it's 3D design, art and my mini poodle,{" "}
               <span className="font-black">Oreo</span>{" "}

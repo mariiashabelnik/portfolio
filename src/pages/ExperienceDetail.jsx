@@ -28,7 +28,7 @@ function ExperianceDetail() {
 
   let linkUI = <></>;
 
-  if (myProject.link !== undefined) {
+  if (myProject.link) {
     linkUI = (
       <a href={myProject.link} target="_blank">
         Visit page

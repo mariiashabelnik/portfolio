@@ -42,7 +42,7 @@ const experienceList = [
       "iOS",
       "Android",
     ],
-    link: "https://apps.apple.com/app/id6823224627",
+    link: "https://flightgames.msweb.io",
     sortOrder: 2,
   },
   {
@@ -63,7 +63,7 @@ const experienceList = [
       "PostgreSQL",
       "Prisma",
     ],
-    link: "https://www.net0.se",
+    link: null, // net0.se answered 404 on 7 Dec 2026
     sortOrder: 3,
   },
   {
@@ -83,7 +83,7 @@ const experienceList = [
       "Access Control",
       "Automation",
     ],
-    link: "https://datatjej.se",
+    link: "https://www.datatjej.se",
     sortOrder: 4,
   },
   {
@@ -94,7 +94,7 @@ const experienceList = [
     img: ["/img/letsfly_1.png", "/img/letsfly_2.png", "/img/letsfly_3.png"],
     previewImg: "/img/letsfly_1.png",
     tags: ["React", "Next.js", "WordPress", "GraphQL", "MySQL", "Tailwind"],
-    link: "https://preview.letsfly.app/",
+    link: null, // preview.letsfly.app had a broken certificate on 7 Dec 2026
     sortOrder: 5,
   },
 ];
