@@ -6,9 +6,11 @@
   "scripts": {
     "dev": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && firebase deploy --only hosting"
   },
   "dependencies": {
+    "@firecms/neat": "^0.4.0",
     "framer-motion": "^12.9.7",
     "hamburger-react": "^2.5.0",
     "react": "^18.2.0",
@@ -18,7 +20,9 @@
     "react-intersection-observer": "^9.16.0",
     "react-router-dom": "^6.3.0",
     "react-scroll-motion": "^0.3.0",
-    "recoil": "^0.7.7"
+    "recoil": "^0.7.7",
+    "three": "^0.176.0",
+    "three.js": "^0.77.1"
   },
   "devDependencies": {
     "@types/react": "^18.0.15",

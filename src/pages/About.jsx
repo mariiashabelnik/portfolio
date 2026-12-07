@@ -50,8 +50,14 @@ function About() {
           >
             About me<span className="text-highlight">.</span>
           </motion.h2>
-          <motion.div variants={itemVariants} className="flex flex-col md:flex-row gap-6">
-            <motion.article variants={itemVariants} className="basis-6/12 text-base font-body">
+          <motion.div
+            variants={itemVariants}
+            className="flex flex-col md:flex-row gap-6"
+          >
+            <motion.article
+              variants={itemVariants}
+              className="basis-6/12 text-base font-body"
+            >
               <p>
                 "I'm a Stockholm-based developer passionate about building
                 innovative, secure digital experiences with a focus on both
@@ -76,14 +82,18 @@ function About() {
                 think you've got an opening that I might like, let's connect 🔗 */}
               </p>
             </motion.article>
-            <motion.figure variants={itemVariants} className="border">
+            <motion.figure variants={itemVariants} className="">
               <img
                 className="rounded-3xl"
                 src="/img/ProfileMe.jpg"
                 alt="Mariia Shabelnik's profile photo"
               />
             </motion.figure>
-            <motion.aside variants={itemVariants} className="basis-1/3" aria-labelledby="skills-heading">
+            <motion.aside
+              variants={itemVariants}
+              className="basis-1/3"
+              aria-labelledby="skills-heading"
+            >
               <h2 id="skills-heading" className="sr-only">
                 Skills and Technologies
               </h2>

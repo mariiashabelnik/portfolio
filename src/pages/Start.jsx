@@ -6,7 +6,7 @@ function Start() {
   const greetingArray = greeting.split("");
   const role = "I'm a Frontend Engineer.";
   const roleArray = role.split("");
-  
+
   const controls = useAnimation();
   const contentControls = useAnimation();
 
@@ -55,7 +55,7 @@ function Start() {
                 initial={{ opacity: 0 }}
                 animate={controls}
                 variants={{
-                  visible: { opacity: 1 }
+                  visible: { opacity: 1 },
                 }}
                 transition={{
                   duration: 0.1,
@@ -70,11 +70,11 @@ function Start() {
             initial={{ opacity: 0 }}
             animate={contentControls}
             variants={{
-              visible: { opacity: 1 }
+              visible: { opacity: 1 },
             }}
             transition={{
               duration: 0.8,
-              ease: "easeOut"
+              ease: "easeOut",
             }}
           >
             <p className="text-base md:w-1/2 w-full text-left my-4 font-body">

@@ -42,10 +42,7 @@ function Experiance() {
       <motion.article
         ref={ref}
         variants={itemVariants}
-        className={`flex-1 gap-4 mb-12 bg-[#f0f0f3] border shadow-box ${
-          (even === 0 && "rounded-tl-3xl rounded-br-3xl") ||
-          "rounded-tr-3xl rounded-bl-3xl"
-        }`}
+        className={`flex-1 gap-4 mb-12 bg-[#f0f0f3] border shadow-box rounded-3xl`}
         key={item.id}
       >
         <div className={`flex pt-4 md:pt-14 flex-col `}>
@@ -68,7 +65,7 @@ function Experiance() {
             </div>
 
             <div className="text-base mb-6">
-              <p>{item.info}</p>
+              <p className="font-body">{item.info}</p>
             </div>
           </div>
         </div>
