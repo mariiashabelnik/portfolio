@@ -12,7 +12,7 @@ function Footer() {
           <a
             href={`mailto:${email}`}
             className="text-gray-500 hover:text-highlight transition-colors duration-300"
-            aria-label="Send email to Mariia"
+            aria-label="Send email to Maria"
           >
             <FaEnvelope className="w-6 h-6" />
           </a>
@@ -21,13 +21,13 @@ function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             className="text-gray-500 hover:text-highlight transition-colors duration-300"
-            aria-label="Visit Mariia's LinkedIn profile"
+            aria-label="Visit Maria's LinkedIn profile"
           >
             <FaLinkedin className="w-6 h-6" />
           </a>
         </div>
         <div className="text-center text-sm text-gray-500">
-          © {fullYear} Mariia Shabelnik, all rights reserved
+          © {fullYear} Maria Flach, all rights reserved
         </div>
       </div>
     </footer>
