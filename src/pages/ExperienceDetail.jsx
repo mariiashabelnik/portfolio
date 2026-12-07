@@ -1,13 +1,14 @@
-import { useNavigate, useParams } from "react-router-dom";
-import { useRecoilValue } from "recoil";
-import { projectsAtom } from "../store";
+import { useNavigate, useParams } from "react-router";
+import { projects } from "../store";
 import ImageGallery from "react-image-gallery";
 import Tags from "../components/Tags";
 import { IoChevronBackOutline as BackButton } from "react-icons/io5";
+import LeftNav from "../components/LeftNav";
+import RightNav from "../components/RightNav";
 
 function ExperianceDetail() {
   const { id } = useParams();
-  const experianceList = useRecoilValue(projectsAtom);
+  const experianceList = projects;
   const navigate = useNavigate();
 
   //shorter variant of Find function with IF-sats
@@ -27,7 +28,7 @@ function ExperianceDetail() {
 
   let linkUI = <></>;
 
-  if (myProject.link !== undefined) {
+  if (myProject.link) {
     linkUI = (
       <a href={myProject.link} target="_blank">
         Visit page
@@ -48,16 +49,16 @@ function ExperianceDetail() {
       </button>
       <div className="flex flex-col">
         <div className="flex-1">
-          <h1 className=" text-subTPhone md:text-subT">
+          <h1 className="text-subTPhone md:text-subT font-headline">
             Project: {myProject.title}
           </h1>
         </div>
-        <div className="flex-1 mt-2 mb-6">
+        <div className="flex-1 mt-2 mb-6 min-h-[80px]">
           <Tags listOfTags={myProject.tags} />
-        </div>{" "}
+        </div>
       </div>
-      <div className="flex flex-col md:flex-row gap-4">
-        <div className="flex-1">
+      <div className="flex flex-col md:flex-row gap-8">
+        <div className="w-full md:w-1/2">
           <ImageGallery
             showThumbnails={false}
             showBullets={true}
@@ -65,11 +66,20 @@ function ExperianceDetail() {
             slideDuration={1000}
             slideInterval={4000}
             items={projectImg}
+            renderLeftNav={(onClick, disabled) => (
+              <LeftNav onClick={onClick} disabled={disabled} />
+            )}
+            renderRightNav={(onClick, disabled) => (
+              <RightNav onClick={onClick} disabled={disabled} />
+            )}
           />
         </div>
-        <div className="flex-1 text-base">
-          {myProject.info}
-          <div className=" drop-shadow-doublelight hover:drop-shadow-light my-2 text-end">
+        <div className="w-full md:w-1/2 flex flex-col min-h-[300px]">
+          <div className="flex-1">
+            <h2 className="text-xl font-semibold mb-4">{myProject.subtitle}</h2>
+            <p className="text-base leading-relaxed">{myProject.description}</p>
+          </div>
+          <div className="drop-shadow-doublelight hover:drop-shadow-light my-2 text-end">
             {linkUI}
           </div>
         </div>

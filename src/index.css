@@ -1,11 +1,85 @@
-@import "react-image-gallery/styles/css/image-gallery.css";
+@import 'react-image-gallery/styles/image-gallery.css' layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-*: initial;
+  --font-logo: Sixtyfour, system-ui;
+  --font-ht: Sora, system-ui;
+  --font-body: Jura, system-ui;
+  --font-tags: Raleway, system-ui;
+
+  --text-*: initial;
+  --text-title: 5rem;
+  --text-title--line-height: 5rem;
+  --text-title--font-weight: 900;
+  --text-titlePhone: 3rem;
+  --text-titlePhone--line-height: 3rem;
+  --text-titlePhone--font-weight: 900;
+  --text-subT: 3.5rem;
+  --text-subT--line-height: 3.5rem;
+  --text-subT--font-weight: 800;
+  --text-subTPhone: 2.5rem;
+  --text-subTPhone--line-height: 2.5rem;
+  --text-subTPhone--font-weight: 800;
+  --text-subTMini: 1.4rem;
+  --text-subTMini--line-height: 1.4rem;
+  --text-subTMini--font-weight: 900;
+  --text-subTMiniPhone: 1.2rem;
+  --text-subTMiniPhone--line-height: 1.2rem;
+  --text-subTMiniPhone--font-weight: 800;
+  --text-tags: 0.8rem;
+  --text-tags--font-weight: 400;
+  --text-sm: 0.8rem;
+  --text-base: 1.2rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.563rem;
+  --text-3xl: 1.953rem;
+  --text-4xl: 2.441rem;
+  --text-5xl: 3.052rem;
+
+  --color-neon: #caebfa;
+  --color-bgColor: #f0f0f3;
+  --color-highlight: #d2d2d2;
+
+  --shadow-box: 8px 8px 16px #cacaca, -8px -8px 16px #f6f6f6;
+
+  --drop-shadow-light: 0 0 5px #e0f2fe;
+  --drop-shadow-gray: 0 0 9px #8c92a8;
+}
+
+/* Glows made of two shadows: a @theme drop-shadow with two values turns into
+   one invalid drop-shadow() in Tailwind 4, so they are utilities of their own. */
+@utility drop-shadow-doublelight {
+  filter: drop-shadow(0 0 5px #96989a) drop-shadow(0 0 15px #a0d9fa);
+}
+
+@utility drop-shadow-active {
+  filter: drop-shadow(0 0 5px #7dd3fc)
+    drop-shadow(0 0 15px #e0f2fe);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
 body {
-  background-color: #031417;
+  background-color: #f0f0f3;
 }
 ::selection {
-  background: #7d9c00b1;
+  background: #caebfa;
 }

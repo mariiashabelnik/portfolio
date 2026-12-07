@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router";
 import { useState, useEffect } from "react";
 import { Divide as Hamburger } from "hamburger-react";
 
@@ -13,17 +13,17 @@ function Header() {
   }, [isOpen]);
 
   const menu = [
-    { link: "/#about", title: ".me()" },
-    { link: "/#experience", title: ".experience()" },
-    { link: "/#contact", title: ".contact()" },
+    { link: "/#about", title: ".about( )" },
+    { link: "/#experience", title: ".projects( )" },
+    { link: "/#contact", title: ".contact( )" },
   ];
 
   const menuUI = menu.map((item) => {
-    let className = "drop-shadow-light hover:drop-shadow-doublelight";
-    if (location.pathname === item.link) {
+    let className = "drop-shadow-doublelight hover:drop-shadow-active";
+    if (`/${location.hash}` === item.link) {
       className += " text-white";
     } else {
-      className += " text-white/40";
+      className += " text-gray-500";
     }
     return (
       <li className="my-10 text-xl md:my-0 md:text-base" key={item.link}>
@@ -33,6 +33,9 @@ function Header() {
             setOpen(false);
           }}
           to={item.link}
+          aria-current={
+            location.hash === item.link.slice(2) ? "page" : undefined
+          }
         >
           {item.title}
         </Link>
@@ -40,51 +43,87 @@ function Header() {
     );
   });
 
-  const headerClasses = ["sticky", "top-0", "z-40", "backdrop-blur-md", "h-16"];
+  const headerClasses = [
+    "sticky",
+    "top-0",
+    "z-40",
+    "backdrop-blur-xs",
+    "h-16",
+    "border-b",
+    "border-white",
+    "rounded-b-2xl",
+  ];
   const logoClasses = ["hover:drop-shadow-light"];
   const overlayMenu = [
-    "bg-black/90",
+    "bg-white/90",
     "z-50",
     "fixed",
     "left-0",
     "right-0",
     "top-16",
     "h-screen",
-    "backdrop-blur-sm",
+    "backdrop-blur-xs",
     "p-2",
   ];
   if (isOpen) {
-    headerClasses.push("bg-black/90");
-    logoClasses.push("drop-shadow-yellow");
+    headerClasses.push("bg-white/70");
+    logoClasses.push("drop-shadow-gray");
   } else {
-    headerClasses.push("bg-bgColor/90");
-    logoClasses.push("drop-shadow-doublelight");
+    headerClasses.push("bg-bgColor/70");
+    logoClasses.push("drop-shadow-active");
   }
 
   return (
     <>
       {isOpen && (
-        <div className={overlayMenu.join(" ")}>
-          <div className=" h-[calc(100vh-20rem)]  flex flex-col justify-center">
-            <ul>{menuUI}</ul>
+        <nav
+          className={overlayMenu.join(" ")}
+          aria-label="Mobile navigation menu"
+          role="navigation"
+        >
+          <div className="h-[calc(100vh-20rem)] flex flex-col justify-center">
+            <ul role="menu" aria-label="Mobile menu items">
+              {menuUI}
+            </ul>
           </div>
-        </div>
+        </nav>
       )}
       <header className={headerClasses.join(" ")}>
-        <div className="container mx-auto h-full">
-          <nav className="flex items-center h-full px-2">
-            <div className="flex-none text-3xl md:text-4xl font-black font-headline ">
-              <Link className={logoClasses.join(" ")} to="/#start">
-                MS.
+        <div className="container mx-auto h-full max-w-7xl">
+          <nav
+            className="flex items-center h-full px-10"
+            aria-label="Main navigation"
+            role="navigation"
+          >
+            <div className="flex-none text-3xl md:text-4xl font-logo text-[#6d6d6d]">
+              <Link
+                className={logoClasses.join(" ")}
+                to="/#start"
+                aria-label="Home"
+              >
+                MS
               </Link>
             </div>
 
             <div className="grow"></div>
-            <div className="flex-none hidden md:block ">
-              <ul className="flex flex-row gap-4 text-lg">{menuUI}</ul>
+            <div className="flex-none hidden md:block">
+              <ul
+                className="flex flex-row gap-4 text-lg"
+                role="menu"
+                aria-label="Main menu items"
+              >
+                {menuUI}
+              </ul>
             </div>
             <div className="flex-none block md:hidden">
-              <Hamburger toggled={isOpen} toggle={setOpen} duration={0.9} />
+              <Hamburger
+                toggled={isOpen}
+                toggle={setOpen}
+                duration={0.9}
+                aria-label="Toggle mobile menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
+              />
             </div>
           </nav>
         </div>
