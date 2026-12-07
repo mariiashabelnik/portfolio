@@ -76,7 +76,7 @@ function About() {
               <img
                 className="rounded-3xl"
                 src="/img/ProfileMe.jpg"
-                alt="Mariia Shabelnik's profile photo"
+                alt="Maria Flach's profile photo"
               />
             </motion.figure>
             <motion.aside
